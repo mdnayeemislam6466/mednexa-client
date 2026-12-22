@@ -47,7 +47,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
-      <div className="container-x h-16 flex items-center justify-between gap-4">
+      <div className="container-x h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Link href="/" aria-label="MedNexa home"><Logo /></Link>
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
@@ -58,7 +58,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <button onClick={toggle} className="p-2 rounded-lg hover:bg-brand-soft" aria-label="Toggle dark mode">
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -75,7 +75,7 @@ export default function Navbar() {
               <button onClick={() => setMenu(!menu)} className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full border border-line hover:border-brand" aria-haspopup="menu" aria-expanded={menu}>
                 <Avatar src={user.image} name={user.name} size={32} />
                 <span className="hidden md:block text-sm font-medium max-w-28 truncate">{user.name}</span>
-                <span className="hidden md:inline badge">{roleLabel(user.role)}</span>
+                <span className="hidden md:inline-flex"><span className="badge">{roleLabel(user.role)}</span></span>
                 <ChevronDown size={14} className="text-muted" />
               </button>
               {menu && (
