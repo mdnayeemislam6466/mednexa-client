@@ -8,8 +8,6 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/components/Providers';
 import { dashboardPath } from '@/lib/utils';
 
-const DEMOS = [['Patient', 'patient@caresync.com', 'Patient@1234'], ['Doctor', 'doctor@caresync.com', 'Doctor@1234'], ['Admin', 'admin@caresync.com', 'Admin@1234']];
-
 function LoginForm() {
   const router = useRouter();
   const next = useSearchParams().get('next');
@@ -43,10 +41,6 @@ function LoginForm() {
           </div>
         )}
         <p className="text-sm text-muted mt-6 text-center">New to MEDNEXA? <Link href="/register" className="font-semibold text-brand-strong hover:underline">Create an account</Link></p>
-        <div className="mt-6 pt-5 border-t border-line">
-          <p className="text-xs text-muted mb-2">Demo accounts (click to fill)</p>
-          <div className="flex gap-2">{DEMOS.map(([l, email, password]) => <button key={l} type="button" onClick={() => setF({ email, password })} className="btn btn-outline btn-sm flex-1">{l}</button>)}</div>
-        </div>
       </div>
     </div>
   );
