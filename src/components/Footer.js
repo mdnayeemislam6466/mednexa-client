@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Download, Facebook, Linkedin, Monitor, Package, ShieldAlert, Smartphone } from 'lucide-react';
 import { Logo } from './Navbar';
+import InstallAppButton from './InstallAppButton';
 
 const XLogo = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -59,6 +60,8 @@ export default function Footer() {
             </div>
             <p className="mt-2 text-xs leading-5 text-muted">Book verified specialists from the dedicated app on your phone or PC.</p>
             <div className="mt-4 grid gap-2">
+              <InstallAppButton />
+              <p className="pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">Or download an installer</p>
               {downloads.map(({ href, title, meta, Icon }) => (
                 <a
                   key={href}
@@ -80,7 +83,7 @@ export default function Footer() {
             <details className="mt-3 rounded-xl border border-line bg-card px-3 py-2 text-xs text-muted">
               <summary className="cursor-pointer font-medium text-ink">Browser warned the file might be harmful?</summary>
               <div className="mt-2 space-y-2 leading-5">
-                <p>Android: Chrome shows <span className="font-medium text-ink">&quot;File might be harmful&quot;</span> for any APK installed outside Google Play. This is the browser&apos;s standard sideload warning. Tap <span className="font-medium text-ink">Download anyway</span>, then allow installs from this browser in Android settings.</p>
+                <p>Android: Chrome shows <span className="font-medium text-ink">&quot;File might be harmful&quot;</span> for any APK installed outside Google Play. This is the browser&apos;s standard sideload warning. Tap <span className="font-medium text-ink">Download anyway</span>, then allow installs from this browser in Android settings. To skip the warning entirely, use <span className="font-medium text-ink">Install MedNexa app</span> above instead.</p>
                 {windowsSigned ? (
                   <p>Windows: the installers are code-signed by MEDNEXA Health Technologies. If a new release still triggers a warning, check that the publisher reads MEDNEXA Health Technologies and the SHA-256 matches.</p>
                 ) : (

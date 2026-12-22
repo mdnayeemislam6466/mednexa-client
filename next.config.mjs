@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   eslint: { ignoreDuringBuilds: true },
+  // Render metadata (manifest, icons) in the first HTML response so browsers detect the installable web app
+  htmlLimitedBots: /.*/,
   async headers() {
     const downloads = [
       { file: 'MedNexa-Setup.exe', type: 'application/octet-stream' },
