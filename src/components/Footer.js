@@ -78,17 +78,14 @@ export default function Footer() {
               ))}
             </div>
             <details className="mt-3 rounded-xl border border-line bg-card px-3 py-2 text-xs text-muted">
-              <summary className="cursor-pointer font-medium text-ink">Chrome or Windows warned about the download?</summary>
+              <summary className="cursor-pointer font-medium text-ink">Browser warned the file might be harmful?</summary>
               <div className="mt-2 space-y-2 leading-5">
+                <p>Android: Chrome shows <span className="font-medium text-ink">&quot;File might be harmful&quot;</span> for any APK installed outside Google Play. This is the browser&apos;s standard sideload warning. Tap <span className="font-medium text-ink">Download anyway</span>, then allow installs from this browser in Android settings.</p>
                 {windowsSigned ? (
-                  <p>The Windows builds are code-signed by MEDNEXA Health Technologies. If a new release still triggers a warning, check that the publisher reads MEDNEXA Health Technologies and the SHA-256 matches.</p>
+                  <p>Windows: the installers are code-signed by MEDNEXA Health Technologies. If a new release still triggers a warning, check that the publisher reads MEDNEXA Health Technologies and the SHA-256 matches.</p>
                 ) : (
-                  <p>The Windows builds are not code-signed yet, so Chrome may hold the download as uncommon and SmartScreen labels the publisher as unknown.</p>
+                  <p>Windows: the installers are not code-signed yet, so Chrome flags them as uncommon and SmartScreen shows an unknown publisher. Choose <span className="font-medium text-ink">Download anyway</span> or <span className="font-medium text-ink">Keep file</span>, then <span className="font-medium text-ink">More info</span> and <span className="font-medium text-ink">Run anyway</span>.</p>
                 )}
-                <ul className="list-disc space-y-1 pl-4">
-                  <li>Chrome: open Downloads and choose <span className="font-medium text-ink">Keep file</span>.</li>
-                  <li>SmartScreen: click <span className="font-medium text-ink">More info</span>, then <span className="font-medium text-ink">Run anyway</span>.</li>
-                </ul>
                 <p>Confirm you received the genuine file. On Windows run <code className="font-mono">{'certutil -hashfile <file> SHA256'}</code> and compare:</p>
                 <ul className="space-y-1">
                   {downloads.map(({ href, title, sha256 }) => (
