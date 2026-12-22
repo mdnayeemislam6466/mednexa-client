@@ -6,7 +6,7 @@ export const metadata = { title: 'How it works' };
 const STEPS = [
   [Search, 'Find a doctor', 'Filter by department, city and fee. Every profile shows experience, ratings and a verified license badge.'],
   [CalendarClock, 'Pick a slot', 'See only genuinely open times. When you choose one, it is held for you so nobody else can take it.'],
-  [CreditCard, 'Pay instantly', 'Pay through the secure SSLCommerz checkout. Your booking is confirmed the moment payment succeeds.'],
+  [CreditCard, 'Pay instantly', 'Pay through the secure Stripe checkout. Your booking is confirmed the moment payment succeeds.'],
   [Video, 'Get your consultation', 'Meet in the clinic or online. Afterwards your prescription and notes are waiting in your dashboard.'],
 ];
 

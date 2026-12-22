@@ -116,7 +116,7 @@ export default function DoctorProfile() {
             <textarea id="sym" rows={3} className="input" placeholder="Describe what you are experiencing" value={symptoms} onChange={(e) => setSymptoms(e.target.value)} />
             {slot && <p className="mt-3 text-sm text-muted">Selected: <b className="text-ink">{fmtDate(slot.date)}, {fmtTime(slot.startTime)}</b></p>}
             <button onClick={book} disabled={busy || loading} className="btn btn-primary w-full mt-4">{busy ? 'Reserving slot...' : `Book and pay ${taka(doc.fee)}`}</button>
-            <p className="text-xs text-muted mt-3 text-center">Secure payment via SSLCommerz. Your slot is confirmed once payment succeeds.</p>
+            <p className="text-xs text-muted mt-3 text-center">Secure payment via Stripe checkout. Your slot is confirmed once payment succeeds.</p>
           </>
         )}
       </aside>
