@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Facebook, Linkedin, ShieldAlert } from 'lucide-react';
+import { Download, Facebook, Linkedin, Monitor, ShieldAlert, Smartphone } from 'lucide-react';
 import { Logo } from './Navbar';
 
 const XLogo = () => (
@@ -11,8 +11,8 @@ const XLogo = () => (
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-card">
-      <div className="container-x py-12 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="container-x py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.25fr]">
+        <div className="md:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 text-sm text-muted max-w-sm">Verified specialists, guaranteed time slots and secure payments, in one place.</p>
           <p className="mt-4 flex gap-2 text-xs text-muted max-w-md">
@@ -40,6 +40,37 @@ export default function Footer() {
                 <Icon size={16} />
               </a>
             ))}
+          </div>
+        </div>
+        <div className="w-full max-w-sm lg:justify-self-end">
+          <div className="rounded-2xl border border-line bg-paper p-5">
+            <div className="flex items-center gap-2">
+              <h3 className="font-semibold text-sm">Download MedNexa</h3>
+              <span className="badge">Free</span>
+            </div>
+            <p className="mt-2 text-xs leading-5 text-muted">Book verified specialists from the dedicated app on your phone or PC.</p>
+            <div className="mt-4 grid gap-2">
+              {[
+                ['/downloads/MedNexa-Windows.exe', 'MedNexa for Windows', 'Windows 10/11 · 69 MB', Monitor],
+                ['/downloads/MedNexa-Android.apk', 'MedNexa for Android', 'Android 7+ · 0.5 MB', Smartphone],
+              ].map(([href, title, meta, Icon]) => (
+                <a
+                  key={href}
+                  href={href}
+                  download
+                  className="group flex items-center gap-3 rounded-xl border border-line bg-card px-3 py-2.5 transition-colors hover:border-brand"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand-strong">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-ink">{title}</span>
+                    <span className="block text-xs text-muted">{meta}</span>
+                  </span>
+                  <Download size={16} className="shrink-0 text-muted transition-colors group-hover:text-brand-strong" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
