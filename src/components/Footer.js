@@ -9,10 +9,13 @@ const XLogo = () => (
 );
 
 const downloads = [
-  { href: '/downloads/MedNexa-Setup.exe', title: 'MedNexa for Windows', meta: 'Windows 10/11 installer · 64 MB', Icon: Monitor, sha256: '28189ca308e8c8d6e80822ec7aa1c9ab27da6ac6380f56ce3e3c0c0746b82084' },
-  { href: '/downloads/MedNexa.msi', title: 'MedNexa MSI package', meta: 'IT & silent deployment · 65 MB', Icon: Package, sha256: '56e0ddf246aa74c1005aa0deb2bf323cfe306669cc22a2065c252519744f8656' },
+  { href: '/downloads/MedNexa-Setup.exe', title: 'MedNexa for Windows', meta: 'Windows 10/11 installer · 64 MB', Icon: Monitor, sha256: '28189ca308e8c8d6e80822ec7aa1c9ab27da6ac6380f56ce3e3c0c0746b82084', signed: false },
+  { href: '/downloads/MedNexa.msi', title: 'MedNexa MSI package', meta: 'IT & silent deployment · 65 MB', Icon: Package, sha256: '56e0ddf246aa74c1005aa0deb2bf323cfe306669cc22a2065c252519744f8656', signed: false },
   { href: '/downloads/MedNexa-Android.apk', title: 'MedNexa for Android', meta: 'Android 7+ · 0.5 MB', Icon: Smartphone, sha256: 'a2d10ee4437c92a7781674f7c060d5ae53f0310fd6c97734beb7097eb1528ace' },
 ];
+
+const windowsDownloads = downloads.filter(({ href }) => href.endsWith('.exe') || href.endsWith('.msi'));
+const windowsSigned = windowsDownloads.length > 0 && windowsDownloads.every(({ signed }) => signed);
 
 export default function Footer() {
   return (
@@ -77,7 +80,11 @@ export default function Footer() {
             <details className="mt-3 rounded-xl border border-line bg-card px-3 py-2 text-xs text-muted">
               <summary className="cursor-pointer font-medium text-ink">Chrome or Windows warned about the download?</summary>
               <div className="mt-2 space-y-2 leading-5">
-                <p>The Windows builds are not code-signed yet, so Chrome may hold the download as uncommon and SmartScreen labels the publisher as unknown.</p>
+                {windowsSigned ? (
+                  <p>The Windows builds are code-signed by MEDNEXA Health Technologies. If a new release still triggers a warning, check that the publisher reads MEDNEXA Health Technologies and the SHA-256 matches.</p>
+                ) : (
+                  <p>The Windows builds are not code-signed yet, so Chrome may hold the download as uncommon and SmartScreen labels the publisher as unknown.</p>
+                )}
                 <ul className="list-disc space-y-1 pl-4">
                   <li>Chrome: open Downloads and choose <span className="font-medium text-ink">Keep file</span>.</li>
                   <li>SmartScreen: click <span className="font-medium text-ink">More info</span>, then <span className="font-medium text-ink">Run anyway</span>.</li>
