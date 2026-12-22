@@ -152,10 +152,10 @@ export default function Home() {
         <div className="rounded-3xl bg-navy text-white p-8 sm:p-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
-              [stats ? `${stats.consultations.toLocaleString()}+` : '-', 'Consultations completed'],
-              [stats ? `${stats.satisfaction || 0}%` : '-', 'Patient satisfaction'],
-              [stats ? `${stats.doctors}` : '-', 'Verified specialists'],
-              [stats ? `${stats.patients}` : '-', 'Patients served'],
+              [stats?.consultations != null ? `${stats.consultations.toLocaleString()}+` : '-', 'Consultations completed'],
+              [stats?.consultations != null ? `${stats.satisfaction || 0}%` : '-', 'Patient satisfaction'],
+              [stats?.consultations != null ? `${stats.doctors}` : '-', 'Verified specialists'],
+              [stats?.consultations != null ? `${stats.patients}` : '-', 'Patients served'],
             ].map(([v, l]) => (
               <div key={l}><p className="font-display text-3xl sm:text-4xl font-semibold">{v}</p><p className="text-sm text-white/70 mt-1">{l}</p></div>
             ))}
