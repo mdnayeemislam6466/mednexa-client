@@ -48,8 +48,8 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-line bg-navy text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-doctor.webp')" }}
+          className="absolute inset-0 bg-cover bg-right lg:bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/hero-background.jpg')" }}
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
