@@ -8,6 +8,12 @@ const XLogo = () => (
   </svg>
 );
 
+const downloads = [
+  { href: '/downloads/MedNexa-Setup.exe', title: 'MedNexa for Windows', meta: 'Windows 10/11 installer · 64 MB', Icon: Monitor, sha256: '28189ca308e8c8d6e80822ec7aa1c9ab27da6ac6380f56ce3e3c0c0746b82084' },
+  { href: '/downloads/MedNexa.msi', title: 'MedNexa MSI package', meta: 'IT & silent deployment · 65 MB', Icon: Package, sha256: '56e0ddf246aa74c1005aa0deb2bf323cfe306669cc22a2065c252519744f8656' },
+  { href: '/downloads/MedNexa-Android.apk', title: 'MedNexa for Android', meta: 'Android 7+ · 0.5 MB', Icon: Smartphone, sha256: 'a2d10ee4437c92a7781674f7c060d5ae53f0310fd6c97734beb7097eb1528ace' },
+];
+
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-card">
@@ -50,11 +56,7 @@ export default function Footer() {
             </div>
             <p className="mt-2 text-xs leading-5 text-muted">Book verified specialists from the dedicated app on your phone or PC.</p>
             <div className="mt-4 grid gap-2">
-              {[
-                ['/downloads/MedNexa-Setup.exe', 'MedNexa for Windows', 'Windows 10/11 installer · 64 MB', Monitor],
-                ['/downloads/MedNexa.msi', 'MedNexa MSI package', 'IT & silent deployment · 65 MB', Package],
-                ['/downloads/MedNexa-Android.apk', 'MedNexa for Android', 'Android 7+ · 0.5 MB', Smartphone],
-              ].map(([href, title, meta, Icon]) => (
+              {downloads.map(({ href, title, meta, Icon }) => (
                 <a
                   key={href}
                   href={href}
@@ -72,6 +74,25 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+            <details className="mt-3 rounded-xl border border-line bg-card px-3 py-2 text-xs text-muted">
+              <summary className="cursor-pointer font-medium text-ink">Chrome or Windows warned about the download?</summary>
+              <div className="mt-2 space-y-2 leading-5">
+                <p>The Windows builds are not code-signed yet, so Chrome may hold the download as uncommon and SmartScreen labels the publisher as unknown.</p>
+                <ul className="list-disc space-y-1 pl-4">
+                  <li>Chrome: open Downloads and choose <span className="font-medium text-ink">Keep file</span>.</li>
+                  <li>SmartScreen: click <span className="font-medium text-ink">More info</span>, then <span className="font-medium text-ink">Run anyway</span>.</li>
+                </ul>
+                <p>Confirm you received the genuine file. On Windows run <code className="font-mono">{'certutil -hashfile <file> SHA256'}</code> and compare:</p>
+                <ul className="space-y-1">
+                  {downloads.map(({ href, title, sha256 }) => (
+                    <li key={href}>
+                      <span className="block font-medium text-ink">{title}</span>
+                      <code className="block break-all font-mono text-[11px]">{sha256}</code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
           </div>
         </div>
       </div>
