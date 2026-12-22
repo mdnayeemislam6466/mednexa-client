@@ -49,10 +49,10 @@ export default function Home() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-doctor.webp')" }}
+          style={{ backgroundImage: "url('/hero-doctor-mirrored.webp')" }}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy/75 via-navy/65 to-navy/85" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/75 via-transparent to-navy/25" />
         <div className="container-x relative py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm">
