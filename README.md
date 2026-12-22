@@ -2,16 +2,15 @@
 
 Next.js (App Router) frontend for **MEDNEXA**, a role-based telehealth and specialist booking platform with Patient, Doctor (Operator) and Admin dashboards.
 
-- **Live site:** https://caresync-health.vercel.app
-- **Server repository:** add your server repo link here
+- **Live site:** https://mednexa-client.vercel.app/
+- **Server repository:** https://mednexa-server.vercel.app/
 
 ## Test credentials
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@mednexa.com | Admin@1234 |
-| Doctor / Operator | doctor@mednexa.com | Doctor@1234 |
-| Patient | patient@mednexa.com | Patient@1234 |
+| Doctor / Operator | doctor@mednexa.com | MednexaDoctor@2026 |
+| Patient | patient@mednexa.com | MednexaPatient@2026 |
 
 ## Tech stack
 
