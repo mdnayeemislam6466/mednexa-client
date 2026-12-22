@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Download, Facebook, Linkedin, Monitor, ShieldAlert, Smartphone } from 'lucide-react';
+import { Download, Facebook, Linkedin, Monitor, Package, ShieldAlert, Smartphone } from 'lucide-react';
 import { Logo } from './Navbar';
 
 const XLogo = () => (
@@ -52,6 +52,7 @@ export default function Footer() {
             <div className="mt-4 grid gap-2">
               {[
                 ['/downloads/MedNexa-Setup.exe', 'MedNexa for Windows', 'Windows 10/11 installer · 64 MB', Monitor],
+                ['/downloads/MedNexa.msi', 'MedNexa MSI package', 'IT & silent deployment · 65 MB', Package],
                 ['/downloads/MedNexa-Android.apk', 'MedNexa for Android', 'Android 7+ · 0.5 MB', Smartphone],
               ].map(([href, title, meta, Icon]) => (
                 <a
