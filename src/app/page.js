@@ -45,34 +45,43 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-line">
-        <div className="container-x py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+      <section className="relative overflow-hidden border-b border-line bg-navy text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/hero-doctor.webp')" }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
+        <div className="container-x relative py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <p className="badge"><Activity size={13} /> Better care starts here</p>
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm">
+              <Activity size={13} /> Better care starts here
+            </p>
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight text-white">
               The right specialist, at a time that is actually free.
             </h1>
-            <p className="mt-5 text-lg text-muted max-w-xl">
+            <p className="mt-5 text-lg text-white/80 max-w-xl">
               Compare verified doctors, see real availability and book in minutes, in person or by video.
             </p>
-            <form onSubmit={search} className="mt-8 card p-2 flex flex-col sm:flex-row gap-2 max-w-2xl shadow-sm">
+            <form onSubmit={search} className="mt-8 card p-2 flex flex-col sm:flex-row gap-2 max-w-2xl text-ink shadow-xl">
               <label className="flex items-center gap-2 px-3 flex-1">
                 <Search size={18} className="text-muted" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Specialty, condition or doctor" className="w-full py-2.5 bg-transparent outline-none text-sm" aria-label="Specialty or doctor" />
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Specialty, condition or doctor" className="w-full py-2.5 bg-transparent text-ink placeholder:text-muted outline-none text-sm" aria-label="Specialty or doctor" />
               </label>
               <label className="flex items-center gap-2 px-3 sm:border-l border-line sm:w-44">
                 <MapPin size={18} className="text-muted" />
-                <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" className="w-full py-2.5 bg-transparent outline-none text-sm" aria-label="City" />
+                <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="City" className="w-full py-2.5 bg-transparent text-ink placeholder:text-muted outline-none text-sm" aria-label="City" />
               </label>
               <button className="btn btn-primary">Find care <ArrowRight size={16} /></button>
             </form>
-            <p className="mt-4 text-sm text-muted">Popular: {['Cardiology', 'Dermatology', 'Pediatrics'].map((s, i) => (
-              <Link key={s} href={`/doctors?department=${s}`} className="underline underline-offset-4 hover:text-brand-strong">{s}{i < 2 ? ', ' : ''}</Link>
+            <p className="mt-4 text-sm text-white/75">Popular: {['Cardiology', 'Dermatology', 'Pediatrics'].map((s, i) => (
+              <Link key={s} href={`/doctors?department=${s}`} className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">{s}{i < 2 ? ', ' : ''}</Link>
             ))}</p>
           </motion.div>
 
           {/* Live matches panel */}
-          <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="card p-5 shadow-sm">
+          <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="card p-5 shadow-xl text-ink">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-semibold">Top matches for you</h2>
               <span className="flex items-center gap-1.5 text-xs text-muted">
