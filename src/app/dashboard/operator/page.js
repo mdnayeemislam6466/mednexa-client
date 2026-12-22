@@ -21,13 +21,13 @@ export default function OperatorAnalytics() {
       )}
       {loading ? <Skeleton className="h-80" /> : (
         <>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <StatCard icon={CalendarCheck} label="Total appointments" value={data.totals.totalAppointments} />
             <StatCard icon={CheckCircle2} label="Completed" value={data.totals.completed} />
             <StatCard icon={Banknote} label="Revenue generated" value={taka(data.totals.revenue)} />
             <StatCard icon={Star} label="Patient feedback" value={data.ratings.avgRating ? `${data.ratings.avgRating} / 5` : 'No ratings'} sub={`${data.ratings.reviews} review${data.ratings.reviews === 1 ? '' : 's'}`} />
           </div>
-          <div className="grid lg:grid-cols-2 gap-5 mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
             <div className="card p-6"><h2 className="font-semibold mb-4">Monthly appointment volume</h2><Bars data={data.monthly.map((m) => ({ ...m, label: monthLabel(m.month) }))} valueKey="appointments" labelKey="label" /></div>
             <div className="card p-6"><h2 className="font-semibold mb-4">Monthly revenue</h2><Bars data={data.monthly.map((m) => ({ ...m, label: monthLabel(m.month) }))} valueKey="revenue" labelKey="label" format={taka} /></div>
           </div>

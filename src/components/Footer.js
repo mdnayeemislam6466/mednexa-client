@@ -11,7 +11,7 @@ const XLogo = () => (
 export default function Footer() {
   return (
     <footer className="mt-24 border-t border-line bg-card">
-      <div className="container-x py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.25fr]">
+      <div className="container-x py-12 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.8fr_1.25fr]">
         <div className="md:col-span-2 lg:col-span-1">
           <Logo />
           <p className="mt-4 text-sm text-muted max-w-sm">Verified specialists, guaranteed time slots and secure payments, in one place.</p>

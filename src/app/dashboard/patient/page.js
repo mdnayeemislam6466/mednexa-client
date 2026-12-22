@@ -16,7 +16,7 @@ export default function PatientOverview() {
   return (
     <>
       <PageTitle title={`Hello, ${user.name.split(' ')[0]}`} sub="Here is what is coming up." action={<Link href="/doctors" className="btn btn-primary">Book a consultation</Link>} />
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard icon={CalendarCheck} label="Upcoming" value={loading ? '-' : upcoming.length} />
         <StatCard icon={CheckCircle2} label="Completed" value={loading ? '-' : list.filter((a) => a.status === 'Completed').length} />
         <StatCard icon={Wallet} label="Total paid" value={loading ? '-' : taka(spent)} />

@@ -50,14 +50,14 @@ export default function Profile() {
             <label className="btn btn-outline btn-sm mt-2 cursor-pointer">Change photo<input type="file" accept="image/*" className="sr-only" onChange={upload} /></label>
           </div>
         </div>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div><label className="label" htmlFor="pn">Full name</label><input id="pn" required className="input" value={f.name} onChange={set('name')} /></div>
           <div><label className="label" htmlFor="pp">Phone number</label><input id="pp" className="input" value={f.phone} onChange={set('phone')} /></div>
         </div>
         <div><label className="label" htmlFor="pi">Avatar image URL</label><input id="pi" className="input" value={f.image} onChange={set('image')} /></div>
         <div><label className="label" htmlFor="pb">Bio</label><textarea id="pb" rows={4} className="input" value={f.bio} onChange={set('bio')} /></div>
         {doctor && (
-          <div className="grid sm:grid-cols-2 gap-4 border-t border-line pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-line pt-4">
             <div><label className="label" htmlFor="ps">Specialty</label><input id="ps" className="input" value={f.specialty} onChange={set('specialty')} /></div>
             <div><label className="label" htmlFor="pe">Experience (years)</label><input id="pe" type="number" className="input" value={f.experience} onChange={set('experience')} /></div>
             <div><label className="label" htmlFor="pf">Default fee (৳)</label><input id="pf" type="number" className="input" value={f.fee} onChange={set('fee')} /></div>

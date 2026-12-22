@@ -23,7 +23,7 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
-      <div className="mt-10 grid sm:grid-cols-2 gap-5">
+      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="card p-6"><Bot className="text-brand" /><h3 className="font-semibold mt-3">Unsure where to start?</h3><p className="text-sm text-muted mt-1">The AI Health Assistant suggests a department and shows matching specialists.</p><Link href="/ai-assistant" className="btn btn-outline btn-sm mt-4">Try the assistant</Link></div>
         <div className="card p-6"><FileText className="text-brand" /><h3 className="font-semibold mt-3">Everything in one place</h3><p className="text-sm text-muted mt-1">Receipts, prescriptions and consultation notes stay in your patient dashboard.</p><Link href="/register" className="btn btn-outline btn-sm mt-4">Create an account</Link></div>
       </div>

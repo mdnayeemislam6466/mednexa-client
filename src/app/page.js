@@ -53,7 +53,7 @@ export default function Home() {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-navy/20" />
-        <div className="container-x relative py-14 lg:py-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+        <div className="container-x relative py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm">
               <Activity size={13} /> Better care starts here
@@ -115,7 +115,7 @@ export default function Home() {
       {/* Featured doctors */}
       <section className="container-x pt-20">
         <SectionHead title="Featured medical specialists" sub="Top-rated, verified doctors on MEDNEXA" href="/doctors" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {!featured && <CardSkeletons n={3} />}
           {featured?.map((d) => <DoctorCard key={d._id} doctor={d} />)}
         </div>
@@ -142,7 +142,7 @@ export default function Home() {
       {/* How it works */}
       <section className="container-x pt-20">
         <SectionHead title="How MEDNEXA works" sub="From search to consultation in four steps" />
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {STEPS.map(([Icon, title, text], i) => (
             <li key={title} className="card p-6 h-full">
               <div className="flex items-center justify-between">
