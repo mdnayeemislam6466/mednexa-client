@@ -1,0 +1,51 @@
+# MEDNEXA Client
+
+Next.js (App Router) frontend for **MEDNEXA**, a role-based telehealth and specialist booking platform with Patient, Doctor (Operator) and Admin dashboards.
+
+- **Live site:** https://caresync-health.vercel.app
+- **Server repository:** add your server repo link here
+
+## Test credentials
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@caresync.com | Admin@1234 |
+| Doctor / Operator | doctor@caresync.com | Doctor@1234 |
+| Patient | patient@caresync.com | Patient@1234 |
+
+## Tech stack
+
+Next.js 15, React 19, Tailwind CSS v4, Framer Motion, Lucide icons, Sonner toasts, jsPDF.
+
+## Local setup
+
+```bash
+cd client
+npm install
+cp .env.example .env.local   # point NEXT_PUBLIC_API_URL at the running server
+npm run dev                  # http://localhost:3000
+```
+
+Start the server first (see the server README) and run `npm run seed` there so the site has doctors and slots.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | Base URL of the Express API, without `/api` |
+| `NEXT_PUBLIC_IMGBB_KEY` | ImgBB key for avatar uploads |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Optional, enables Google login |
+
+## Key features
+
+- Animated hero with specialty/city search, featured verified doctors, department cards, 4-step "How it works", trust metrics and testimonial slider, all loaded from MongoDB.
+- Doctor catalog with compound filters (department, fee range, city), sorting and server-side pagination. Doctor profile with live slots, reviews and booking.
+- Booking flow: reserve slot, pay through SSLCommerz, `/payment/success|fail|cancel` result pages.
+- Role-based auth with email/password and Google login. Sessions survive page refresh on private routes.
+- **Patient dashboard:** appointments with status badges, cancel pending, pay now, prescriptions, reviews, payment history with PDF invoices, saved specialists.
+- **Doctor dashboard:** analytics and earnings, slot management with overlap protection, patient queue, attendance, progress updates, digital prescriptions and notes.
+- **Admin dashboard:** doctor verification (license review, approve/reject, badges, suspend), users and roles, appointments, transaction audit, departments, support tickets.
+- AI Health Assistant with department recommendation, doctor suggestions, emergency warning and safety disclaimer.
+- Dark and light theme (persisted), toast notifications only (no browser alerts), responsive layout, About and Contact pages with support tickets and map.
+
+## Deployment (Vercel)
+
+Import the `client` folder, set the three environment variables, deploy. Private routes restore the session from the saved token on load, so refreshing never logs the user out, and all routes are handled by Next.js so reloads do not return 404.
