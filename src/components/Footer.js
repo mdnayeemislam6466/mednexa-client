@@ -51,7 +51,7 @@ export default function Footer() {
             <p className="mt-2 text-xs leading-5 text-muted">Book verified specialists from the dedicated app on your phone or PC.</p>
             <div className="mt-4 grid gap-2">
               {[
-                ['/downloads/MedNexa-Windows.exe', 'MedNexa for Windows', 'Windows 10/11 · 69 MB', Monitor],
+                ['/downloads/MedNexa-Setup.exe', 'MedNexa for Windows', 'Windows 10/11 installer · 64 MB', Monitor],
                 ['/downloads/MedNexa-Android.apk', 'MedNexa for Android', 'Android 7+ · 0.5 MB', Smartphone],
               ].map(([href, title, meta, Icon]) => (
                 <a
