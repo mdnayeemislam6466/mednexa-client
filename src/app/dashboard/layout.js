@@ -27,12 +27,12 @@ export default function DashboardLayout({ children }) {
   }, [loading, user, path, segment, home, router]);
 
   if (loading || !user || (segment && home !== `/dashboard/${segment}`)) {
-    return <div className="container-x py-10 grid lg:grid-cols-[16rem_1fr] gap-8"><Skeleton className="h-72" /><Skeleton className="h-96" /></div>;
+    return <div className="container-x py-10 grid grid-cols-1 lg:grid-cols-[16rem_1fr] gap-8"><Skeleton className="h-72" /><Skeleton className="h-96" /></div>;
   }
   const items = NAV[user.role];
 
   return (
-    <div className="container-x py-8 grid lg:grid-cols-[16rem_1fr] gap-8 items-start">
+    <div className="container-x py-8 grid grid-cols-1 lg:grid-cols-[16rem_1fr] gap-8 items-start">
       <aside className="lg:sticky lg:top-24">
         <nav className="card p-2 flex lg:flex-col gap-1 overflow-x-auto" aria-label="Dashboard">
           {items.map(([href, label, Icon]) => {

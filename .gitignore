@@ -4,3 +4,8 @@ node_modules
 .env
 .vercel
 next-env.d.ts
+native/windows/**/bin/
+native/windows/**/obj/
+native/windows/.build/
+native/windows/.cache/
+native/windows/.env.signing

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="MedNexa"
+    Language="1033"
+    Codepage="1252"
+    Version="1.0.0.0"
+    Manufacturer="MEDNEXA Health Technologies"
+    UpgradeCode="4F3A18E4-5B1B-4571-94F5-58B0FDAD94BD">
+
+    <Package
+      Description="MedNexa desktop application"
+      Comments="MedNexa 1.0.0 per-machine MSI package for Windows 10/11 (64-bit)"
+      Manufacturer="MEDNEXA Health Technologies"
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perMachine" />
+
+    <MajorUpgrade
+      DowngradeErrorMessage="A newer version of MedNexa is already installed. Uninstall it first." />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="MedNexaIcon.ico" SourceFile="mednexa.ico" />
+    <Property Id="ARPPRODUCTICON" Value="MedNexaIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://mednexa-client.vercel.app/" />
+    <Property Id="ARPCOMMENTS" Value="MedNexa desktop application for Windows 10/11 (64-bit)" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="MedNexa">
+          <Component Id="MedNexaMain" Guid="8F5EBDA7-5BD2-40D1-BFA1-1724E1627B2E" Win64="yes">
+            <File Id="MedNexaExe" Name="MedNexa.exe" Source="MedNexa.exe" KeyPath="yes" />
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="MedNexa">
+          <Component Id="StartMenuShortcut" Guid="3AB9A1DB-9139-407A-B8CC-94A328828B26" Win64="yes">
+            <Shortcut
+              Id="StartMenuMedNexa"
+              Name="MedNexa"
+              Description="Launch MedNexa"
+              Target="[INSTALLFOLDER]MedNexa.exe"
+              WorkingDirectory="INSTALLFOLDER"
+              Icon="MedNexaIcon.ico"
+              IconIndex="0" />
+            <CreateFolder Directory="ApplicationProgramsFolder" />
+            <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+            <RegistryValue
+              Root="HKLM"
+              Key="Software\MedNexa"
+              Name="StartMenuShortcut"
+              Type="integer"
+              Value="1"
+              KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopShortcut" Guid="A0C40A99-6708-4E55-8780-FEE8F50DE505" Win64="yes">
+          <Shortcut
+            Id="DesktopMedNexa"
+            Name="MedNexa"
+            Description="Launch MedNexa"
+            Target="[INSTALLFOLDER]MedNexa.exe"
+            WorkingDirectory="INSTALLFOLDER"
+            Icon="MedNexaIcon.ico"
+            IconIndex="0" />
+          <RegistryValue
+            Root="HKLM"
+            Key="Software\MedNexa"
+            Name="DesktopShortcut"
+            Type="integer"
+            Value="1"
+            KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MedNexaFeature" Title="MedNexa" Description="MedNexa desktop application" Level="1" Absent="disallow">
+      <ComponentRef Id="MedNexaMain" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <Feature Id="DesktopShortcutFeature" Title="Desktop shortcut" Description="Create a MedNexa shortcut on the desktop" Level="1">
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Product>
+</Wix>

@@ -48,10 +48,10 @@ export default function DoctorProfile() {
   };
 
   if (missing) return <div className="container-x py-16"><Empty title="Doctor not found" text="This profile may have been removed or is awaiting verification." action={<Link href="/doctors" className="btn btn-primary">Browse specialists</Link>} /></div>;
-  if (!doc) return <div className="container-x py-10 grid lg:grid-cols-[1fr_24rem] gap-8"><Skeleton className="h-96" /><Skeleton className="h-96" /></div>;
+  if (!doc) return <div className="container-x py-10 grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-8"><Skeleton className="h-96" /><Skeleton className="h-96" /></div>;
 
   return (
-    <div className="container-x py-10 grid lg:grid-cols-[1fr_25rem] gap-8 items-start">
+    <div className="container-x py-10 grid grid-cols-1 lg:grid-cols-[1fr_25rem] gap-8 items-start">
       <div className="space-y-6">
         <section className="card p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-5">
@@ -62,7 +62,7 @@ export default function DoctorProfile() {
               <div className="mt-1"><Stars value={doc.rating} count={doc.ratingCount} /></div>
             </div>
           </div>
-          <dl className="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+          <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <Info icon={Briefcase} label="Experience" value={`${doc.experience}+ years`} />
             <Info icon={Building2} label="Clinic" value={doc.clinic} />
             <Info icon={MapPin} label="Location" value={doc.location} />
@@ -116,7 +116,7 @@ export default function DoctorProfile() {
             <textarea id="sym" rows={3} className="input" placeholder="Describe what you are experiencing" value={symptoms} onChange={(e) => setSymptoms(e.target.value)} />
             {slot && <p className="mt-3 text-sm text-muted">Selected: <b className="text-ink">{fmtDate(slot.date)}, {fmtTime(slot.startTime)}</b></p>}
             <button onClick={book} disabled={busy || loading} className="btn btn-primary w-full mt-4">{busy ? 'Reserving slot...' : `Book and pay ${taka(doc.fee)}`}</button>
-            <p className="text-xs text-muted mt-3 text-center">Secure payment via SSLCommerz. Your slot is confirmed once payment succeeds.</p>
+            <p className="text-xs text-muted mt-3 text-center">Secure payment via Stripe checkout. Your slot is confirmed once payment succeeds.</p>
           </>
         )}
       </aside>

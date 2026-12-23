@@ -38,7 +38,7 @@ export default function Slots() {
   return (
     <>
       <PageTitle title="Manage schedule" sub="Create the consultation times patients can book." />
-      <form onSubmit={submit} className="card p-6 grid sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+      <form onSubmit={submit} className="card p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
         <div className="lg:col-span-2"><label className="label" htmlFor="sd">Date</label><input id="sd" type="date" min={today} required className="input" value={f.date} onChange={set('date')} /></div>
         <div><label className="label" htmlFor="ss">Start time</label><input id="ss" type="time" required className="input" value={f.startTime} onChange={set('startTime')} /></div>
         <div><label className="label" htmlFor="se">End time</label><input id="se" type="time" required className="input" value={f.endTime} onChange={set('endTime')} /></div>

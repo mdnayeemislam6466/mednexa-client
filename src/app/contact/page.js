@@ -30,9 +30,9 @@ export default function Contact() {
     <div className="container-x py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Contact & support</h1>
       <p className="text-muted mt-1">Send us a message and it becomes a support ticket you can reference.</p>
-      <div className="mt-8 grid lg:grid-cols-[1.2fr_1fr] gap-8">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8">
         <form onSubmit={submit} className="card p-6 sm:p-8 space-y-4">
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label className="label" htmlFor="n">Name</label><input id="n" required className="input" value={val('name')} onChange={set('name')} /></div>
             <div><label className="label" htmlFor="e">Email</label><input id="e" type="email" required className="input" value={val('email')} onChange={set('email')} /></div>
           </div>

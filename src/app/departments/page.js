@@ -13,7 +13,7 @@ export default function Departments() {
     <div className="container-x py-10">
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Clinics & departments</h1>
       <p className="text-muted mt-1 max-w-2xl">Each department is staffed by license-verified specialists working from partner clinics and hospitals.</p>
-      <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {!depts && <CardSkeletons n={6} h="h-40" />}
         {depts?.map((d) => {
           const Icon = ICONS[d.icon] || Stethoscope;

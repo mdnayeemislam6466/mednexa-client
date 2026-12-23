@@ -57,7 +57,7 @@ export default function Register() {
               ))}
             </div>
           </fieldset>
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label className="label" htmlFor="rn">Full name</label><input id="rn" required className="input" value={f.name} onChange={set('name')} /></div>
             <div><label className="label" htmlFor="re">Email</label><input id="re" type="email" required className="input" value={f.email} onChange={set('email')} /></div>
           </div>
@@ -74,7 +74,7 @@ export default function Register() {
           {doctor && (
             <div className="border-t border-line pt-4 space-y-4">
               <p className="text-sm font-semibold">Professional details</p>
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label className="label" htmlFor="sp">Specialty</label><select id="sp" required className="input" value={f.specialty} onChange={set('specialty')}><option value="">Select department</option>{depts.map((d) => <option key={d._id}>{d.name}</option>)}</select></div>
                 <div><label className="label" htmlFor="ex">Years of experience</label><input id="ex" type="number" min="0" required className="input" value={f.experience} onChange={set('experience')} /></div>
                 <div><label className="label" htmlFor="fe">Consultation fee (৳)</label><input id="fe" type="number" min="0" required className="input" value={f.fee} onChange={set('fee')} /></div>

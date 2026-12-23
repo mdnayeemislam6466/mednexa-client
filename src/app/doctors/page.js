@@ -40,7 +40,7 @@ function Catalog() {
       <h1 className="font-display text-3xl sm:text-4xl font-semibold">Find a specialist</h1>
       <p className="text-muted mt-1">Every doctor listed here has been verified by the MEDNEXA team.</p>
 
-      <div className="mt-8 grid lg:grid-cols-[18rem_1fr] gap-8 items-start">
+      <div className="mt-8 grid grid-cols-1 lg:grid-cols-[18rem_1fr] gap-8 items-start">
         <aside className="card p-5 space-y-4 lg:sticky lg:top-24">
           <h2 className="font-semibold flex items-center gap-2"><SlidersHorizontal size={16} /> Filters</h2>
           <div>
@@ -81,7 +81,7 @@ function Catalog() {
         <section>
           {res && <p className="text-sm text-muted mb-4">{res.total} specialist{res.total === 1 ? '' : 's'} found</p>}
           {error && <p className="text-sm text-accent mb-4">{error}</p>}
-          <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
             {!res && <CardSkeletons n={6} />}
             {res?.data.map((d) => <DoctorCard key={d._id} doctor={d} />)}
           </div>

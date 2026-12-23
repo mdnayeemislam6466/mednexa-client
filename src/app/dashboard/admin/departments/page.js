@@ -17,13 +17,13 @@ export default function AdminDepartments() {
   return (
     <>
       <PageTitle title="Departments" sub="Categories patients can browse and doctors can join." />
-      <form onSubmit={add} className="card p-5 grid sm:grid-cols-[1fr_2fr_auto] gap-3 items-end">
+      <form onSubmit={add} className="card p-5 grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-3 items-end">
         <div><label className="label" htmlFor="dn">Name</label><input id="dn" required className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
         <div><label className="label" htmlFor="dd">Description</label><input id="dd" className="input" value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></div>
         <button className="btn btn-primary">Add department</button>
       </form>
       {loading ? <Skeleton className="h-64 mt-6" /> : (
-        <div className="grid sm:grid-cols-2 gap-3 mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
           {data.map((d) => (
             <div key={d._id} className="card p-4 flex items-start justify-between gap-3">
               <div><p className="font-semibold">{d.name}</p><p className="text-sm text-muted">{d.description || 'No description'} · {d.doctors} doctor{d.doctors === 1 ? '' : 's'}</p></div>
