@@ -2,7 +2,7 @@
 
 Next.js (App Router) frontend for **MEDNEXA**, a role-based telehealth and specialist care booking platform. Patients find verified doctors, book guaranteed slots, pay securely and use an AI triage assistant. Doctors manage schedules, queues, prescriptions and earnings. Admins verify doctors and audit the platform.
 
-- **Live site:** https://mednexa-client.vercel.app
+- **Live site:** https://mednexa-client.vercel.app/
 - **Client repository:** https://github.com/mdnayeemislam6466/mednexa-client
 - **Server repository:** https://github.com/mdnayeemislam6466/mednexa-server
 - **Live API:** https://mednexa-server.vercel.app
@@ -11,7 +11,6 @@ Next.js (App Router) frontend for **MEDNEXA**, a role-based telehealth and speci
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@mednexa.com | MednexaAdmin@2026 |
 | Doctor / Operator | doctor@mednexa.com | MednexaDoctor@2026 |
 | Patient | patient@mednexa.com | MednexaPatient@2026 |
 
