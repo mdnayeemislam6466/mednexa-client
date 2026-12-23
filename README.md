@@ -1,7 +1,7 @@
  
 <div align="center">
 
-# 🏥 MEDNEXA
+# <img src="https://mednexa-client.vercel.app/logo.png" alt="MEDNEXA Logo" width="100" /> </br> MEDNEXA
 
 ### AI-Powered Healthcare & Specialist Care Booking Platform
 
@@ -425,7 +425,7 @@ MEDNEXA aims to:
 
 <div align="center">
 
-### MEDNEXA — Smarter Healthcare. Better Connections.
+##   <img src="https://mednexa-client.vercel.app/logo.png" alt="MEDNEXA Logo" width="20" /> MEDNEXA — Smarter Healthcare. Better Connections.
 
 **Built with modern web technologies to make healthcare more accessible and connected.**
 
