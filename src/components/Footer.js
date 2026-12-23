@@ -52,7 +52,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="w-full max-w-sm lg:justify-self-end">
+        <div className="w-full max-w-sm lg:justify-self-end lg:-mt-10">
           <div className="rounded-2xl border border-line bg-paper p-5">
             <div className="flex items-center gap-2">
               <h3 className="font-semibold text-sm">Download MedNexa</h3>
