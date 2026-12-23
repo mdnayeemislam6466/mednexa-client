@@ -158,7 +158,13 @@ export default function Home() {
 
       {/* Trust metrics + testimonials */}
       <section className="container-x pt-20">
-        <div className="rounded-3xl bg-navy text-white p-8 sm:p-12">
+        <div
+          className="relative overflow-hidden rounded-3xl bg-navy bg-cover bg-center bg-no-repeat text-white p-8 sm:p-12"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(8, 25, 47, 0.90) 0%, rgba(8, 25, 47, 0.80) 45%, rgba(8, 25, 47, 0.90) 100%), url('/images/trust-metrics-bg.jpg')",
+          }}
+        >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
               [stats?.consultations != null ? `${stats.consultations.toLocaleString()}+` : '-', 'Consultations completed'],
